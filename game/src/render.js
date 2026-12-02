@@ -211,8 +211,9 @@ function drawPowerup(ctx, pu) {
 
 function drawHud(ctx, state) {
   const p = state.player;
-  // Top bar.
-  ctx.fillStyle = 'rgba(4,6,16,0.55)';
+  // Top bar: nearly opaque so drifting shards and orbs never show through
+  // behind the score.
+  ctx.fillStyle = 'rgba(4,6,16,0.88)';
   ctx.fillRect(0, 0, FIELD.width, 64);
 
   // Wave, top-left.
@@ -357,7 +358,7 @@ function drawTitle(ctx, state) {
     ctx.font = 'bold 18px system-ui, sans-serif';
     ctx.fillText(`BEST RUN  ${String(state.best).padStart(6, '0')}`, FIELD.width / 2, 500);
   }
-  const blink = 0.55 + 0.45 * Math.sin(state.time * 4);
+  const blink = 0.75 + 0.25 * Math.sin(state.time * 4);
   ctx.globalAlpha = blink;
   ctx.fillStyle = COLORS.text;
   ctx.font = 'bold 22px system-ui, sans-serif';
@@ -394,7 +395,7 @@ function drawGameOver(ctx, state) {
   ctx.fillStyle = COLORS.dim;
   ctx.font = '15px system-ui, sans-serif';
   ctx.fillText('The drift keeps what it takes. Fly again?', FIELD.width / 2, 448);
-  const blink = 0.55 + 0.45 * Math.sin(state.time * 4);
+  const blink = 0.75 + 0.25 * Math.sin(state.time * 4);
   ctx.globalAlpha = blink;
   ctx.fillStyle = COLORS.text;
   ctx.font = 'bold 22px system-ui, sans-serif';

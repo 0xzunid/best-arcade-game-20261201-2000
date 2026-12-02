@@ -531,7 +531,6 @@ export function createWorld(seed) {
         if (pu.kind === 'magnet') { p.magnet = POWERUP.duration.magnet; state.message = 'ORB MAGNET'; }
         if (pu.kind === 'overcharge') { p.overcharge = POWERUP.duration.overcharge; state.message = 'OVERCHARGE'; }
         state.messageTimer = 1.6;
-        popup(pu.x, pu.y - 16, state.message, '#6ec6ff');
         sfx.powerup();
       }
     }

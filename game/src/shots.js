@@ -91,12 +91,18 @@ export function stageShot(name, world) {
     return { screen: world.state.mode === 'over' ? SCREEN_OVER : SCREEN_PLAY };
   }
   if (name === 'wave') {
-    // Play well until wave 3 has enemies on screen, then stop mid-fight.
+    // Play well until wave 3 has enemies on screen, then keep fighting for
+    // a few more seconds so the wave banner has faded and the fight is
+    // spread across the field when the frame is taken.
     const steps = Math.floor(WAVE_SECONDS / STEP);
+    let settled = 0;
     for (let i = 0; i < steps; i += 1) {
       world.step(STEP, autopilot(world.state, true));
       if (world.state.mode !== 'play') break;
-      if (world.state.wave >= 3 && world.state.enemies.length >= 3) break;
+      if (world.state.wave >= 3 && world.state.enemies.length >= 3) {
+        settled += 1;
+        if (settled >= Math.floor(4 / STEP)) break;
+      }
     }
     return { screen: world.state.mode === 'over' ? SCREEN_OVER : SCREEN_PLAY };
   }
