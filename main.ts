@@ -1,3 +1,17 @@
+// LUMEN DRIFT — the hand-in program for the make.fun bounty
+// best-arcade-game-20261201-2000 ("Make the best arcade game").
+// The game is this directory's game/ folder: plain static files a desktop
+// browser loads offline (game/index.html and its ES modules, no library and
+// no network request). This program copies game/ and screenshots/ from
+// beside this file to /output and writes /output/dossier.json, the summary
+// the judge reads, with the vendored make.fun library. The game itself is
+// Lumen Drift, an original neon salvage-run arcade game: fly the skiff,
+// blast shards and drones, chain lumen orbs into a combo, survive the waves.
+//
+// Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -43,6 +57,8 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  // Lumen Drift: say where the hand-in landed, so a local run shows it.
+  console.log(`Lumen Drift: dossier.json written to ${join(out, 'dossier.json')}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
